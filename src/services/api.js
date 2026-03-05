@@ -1,6 +1,7 @@
 // src/services/api.js
 import axios from "axios";
 const API_URL = "http://localhost:5000/api/countries";
+const API_BUDGET = "http://localhost:5000/api/budget";
 export const getCountries = async () => {
 	try {
 		const response = await axios.get(API_URL);
@@ -45,4 +46,55 @@ export const deleteCountry = async (id) => {
 		console.error("Error al eliminar el país:", error);
 		throw error;
 	}
+};
+
+// Budget endpoints
+export const getBudgets = async () => {
+	try {
+ 		const response = await axios.get(API_BUDGET);
+ 		return response.data;
+ 	} catch (error) {
+ 		console.error("Error al obtener los presupuestos:", error);
+ 		throw error;
+ 	}
+};
+
+export const getBudget = async (id) => {
+ 	try {
+ 		const response = await axios.get(`${API_BUDGET}/${id}`);
+ 		return response.data;
+ 	} catch (error) {
+ 		console.error("Error al obtener el presupuesto:", error);
+ 		throw error;
+ 	}
+};
+
+export const createBudget = async (budget) => {
+ 	try {
+ 		const response = await axios.post(API_BUDGET, budget);
+ 		return response.data;
+ 	} catch (error) {
+ 		console.error("Error al crear el presupuesto:", error);
+ 		throw error;
+ 	}
+};
+
+export const updateBudget = async (id, budget) => {
+ 	try {
+ 		const response = await axios.put(`${API_BUDGET}/${id}`, budget);
+ 		return response.data;
+ 	} catch (error) {
+ 		console.error("Error al actualizar el presupuesto:", error);
+ 		throw error;
+ 	}
+};
+
+export const deleteBudget = async (id) => {
+ 	try {
+ 		const response = await axios.delete(`${API_BUDGET}/${id}`);
+ 		return response.data;
+ 	} catch (error) {
+ 		console.error("Error al eliminar el presupuesto:", error);
+ 		throw error;
+ 	}
 };

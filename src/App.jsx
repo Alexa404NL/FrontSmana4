@@ -1,6 +1,7 @@
 import { useState } from "react";
 import reactLogo from "./assets/react.svg";
 import CountryList from "./components/CountryList";
+import BudgetList from "./components/BudgetList";
 import viteLogo from "/vite.svg";
 import "./App.css";
 
@@ -12,7 +13,8 @@ function App() {
 				<h1>Administrador de Países</h1>
 			</header>
 			<main>
-				<CountryList />
+				{/* <CountryList /> */}
+				<BudgetList />
 			</main>
 			<footer>
 				<p>CRUD de Países © 2026</p>
